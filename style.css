@@ -1,0 +1,3019 @@
+
+:root {
+  --orange: #f46b1b;
+  --orange-dark: #e85c10;
+  --light-orange: #fff2e7;
+  --background: #f3f4f5;
+  --text: #27313d;
+  --muted: #858585;
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  color: var(--text);
+  background: var(--background);
+  padding-bottom: 75px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.topbar {
+  height: 52px;
+  background: var(--orange);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.brand {
+  color: white;
+  font-size: 16px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-icon {
+  background: white;
+  color: var(--orange);
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.register-btn {
+  background: white;
+  color: var(--orange);
+  border-radius: 20px;
+  padding: 10px 16px;
+}
+
+/* HERO SLIDER */
+
+.hero-slider {
+  position: relative;
+  width: 100%;
+  height: 410px;
+  overflow: hidden;
+  background: #dceaff;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 1;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.slide-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 35px 6%;
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.88),
+    rgba(255,255,255,0.35),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.slide-overlay > span {
+  color: var(--orange-dark);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.slide-overlay h1 {
+  color: #17336b;
+  font-size: clamp(24px, 4vw, 42px);
+  line-height: 1.25;
+  margin: 15px 0;
+}
+
+.slide-overlay p {
+  font-size: 13px;
+  color: #333;
+  max-width: 350px;
+  line-height: 1.7;
+}
+
+.hero-btn {
+  display: inline-block;
+  background: var(--orange);
+  color: white;
+  padding: 13px 20px;
+  border-radius: 25px;
+  font-size: 11px;
+  font-weight: 700;
+  pointer-events: auto;
+}
+
+.slide-arrow {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.9);
+  color: var(--orange);
+  cursor: pointer;
+}
+
+.slide-arrow.prev {
+  left: 12px;
+}
+
+.slide-arrow.next {
+  right: 12px;
+}
+
+.slide-dots {
+  position: absolute;
+  z-index: 5;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 9px;
+}
+
+.slide-dots .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 20px;
+  padding: 0;
+  border: none;
+  background: white;
+  cursor: pointer;
+  transition: width 0.3s;
+}
+
+.slide-dots .dot.active {
+  width: 25px;
+  background: var(--orange);
+}
+
+/* NOTICE */
+
+.ticker {
+  background: white;
+  padding: 11px 14px;
+  color: #8a5c3b;
+  font-size: 10px;
+}
+
+.ticker span {
+  color: var(--orange);
+  margin-right: 7px;
+}
+
+/* ORANGE BANNER */
+
+.orange-banner {
+  background: var(--orange);
+  text-align: center;
+  padding: 17px 10px;
+  color: white;
+}
+
+.partner {
+  border: 1px solid #ffffff80;
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 10px;
+}
+
+.orange-banner h2 {
+  margin: 11px 0 5px;
+  font-size: 19px;
+}
+
+.orange-banner p {
+  font-size: 10px;
+  margin: 5px;
+}
+
+/* FEATURES */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  padding: 10px;
+}
+
+.feature {
+  background: white;
+  padding: 13px 9px;
+  border: 1px solid #ededed;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.feature > span {
+  background: var(--light-orange);
+  color: var(--orange);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.feature b,
+.feature small {
+  display: block;
+}
+
+.feature b {
+  font-size: 10px;
+}
+
+.feature small {
+  font-size: 9px;
+  color: var(--muted);
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+/* CARDS */
+
+.card {
+  background: white;
+  border: 1px solid #e9e9e9;
+  border-radius: 15px;
+  margin: 10px;
+  padding: 15px;
+}
+
+.calculator {
+  border-top: 3px solid var(--orange);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px dashed #ddd;
+  padding-bottom: 12px;
+}
+
+.heading-icon {
+  background: var(--orange);
+  color: white;
+  padding: 11px;
+  border-radius: 8px;
+}
+
+.section-heading h2 {
+  font-size: 11px;
+  margin: 0;
+}
+
+.section-heading p {
+  font-size: 9px;
+  color: var(--orange);
+  margin: 5px 0 0;
+}
+
+/* CALCULATOR */
+
+.range-group {
+  margin-top: 17px;
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 11px;
+  padding: 12px;
+}
+
+.range-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.range-title label {
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.range-title strong {
+  font-size: 10px;
+  color: var(--orange-dark);
+  border: 1px solid #f0c49d;
+  border-radius: 20px;
+  padding: 7px 9px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--orange);
+  cursor: pointer;
+  margin: 16px 0 6px;
+}
+
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 9px;
+  gap: 5px;
+}
+
+.calculation-result {
+  background: linear-gradient(120deg, #fff9f1, #ffe8cd);
+  border: 1px solid #f0d6b7;
+  border-radius: 12px;
+  text-align: center;
+  margin-top: 12px;
+  padding: 16px 8px;
+}
+
+.calculation-result > p {
+  font-size: 9px;
+}
+
+.calculation-result h2 {
+  color: var(--orange-dark);
+  font-size: clamp(19px, 5vw, 28px);
+  margin: 9px 0;
+}
+
+.calculation-result > span {
+  font-size: 9px;
+  background: white;
+  padding: 6px 10px;
+  border-radius: 20px;
+}
+
+.result-details {
+  margin-top: 15px;
+  border-top: 1px solid #eed8c0;
+  padding-top: 8px;
+  text-align: left;
+}
+
+.result-details p {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 9px;
+}
+
+.main-btn {
+  display: block;
+  background: linear-gradient(100deg, var(--orange), #ff8c32);
+  color: white;
+  text-align: center;
+  border: none;
+  width: 100%;
+  border-radius: 30px;
+  padding: 14px;
+  margin-top: 12px;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.disclaimer {
+  font-size: 9px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* PROCESS */
+
+.process h2,
+.register-card h2 {
+  font-size: 16px;
+}
+
+.orange-label {
+  color: var(--orange);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 17px 0;
+}
+
+.step > span {
+  background: var(--orange);
+  color: white;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.step b {
+  font-size: 11px;
+}
+
+.step p {
+  font-size: 9px;
+  color: var(--muted);
+  margin: 5px 0;
+}
+
+/* REGISTRATION */
+
+.register-card {
+  border: 1px solid #eac8a7;
+}
+
+.register-card label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  margin-top: 13px;
+}
+
+.register-card input:not([type="checkbox"]) {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 25px;
+  font-family: inherit;
+  margin-top: 7px;
+  outline-color: var(--orange);
+}
+
+.terms {
+  display: flex !important;
+  align-items: center;
+  gap: 7px;
+  line-height: 1.5;
+}
+
+.terms input {
+  accent-color: var(--orange);
+}
+
+.form-message {
+  font-size: 11px;
+  color: #247d4b;
+  line-height: 1.6;
+}
+
+/* INFORMATION */
+
+.security {
+  background: white;
+  margin: 10px;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.security div {
+  margin-bottom: 16px;
+  font-size: 12px;
+}
+
+.security div:last-child {
+  margin-bottom: 0;
+}
+
+.security b,
+.security small {
+  display: block;
+  margin-left: 20px;
+}
+
+.security small {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--orange);
+  padding: 20px 15px;
+  color: white;
+  font-size: 11px;
+}
+
+footer p {
+  margin: 10px 0;
+}
+
+.social {
+  padding: 10px 0;
+}
+
+/* FIXED BOTTOM */
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: white;
+  border-top: 1px solid #eee;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 30;
+}
+
+.bottom-bar b,
+.bottom-bar small {
+  display: block;
+  font-size: 10px;
+}
+
+.bottom-bar b {
+  color: var(--orange);
+}
+
+.bottom-bar small {
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.bottom-bar a {
+  background: var(--orange);
+  color: white;
+  padding: 11px 16px;
+  border-radius: 25px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* RESPONSIVE */
+
+@media (min-width: 768px) {
+  main {
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  .features {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .hero-slider {
+    height: 480px;
+  }
+
+  .card {
+    padding: 24px;
+  }
+
+  .bottom-bar {
+    display: none;
+  }
+
+  body {
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-slider {
+    height: 390px;
+  }
+
+  .slide-overlay {
+    padding: 20px;
+    background: linear-gradient(
+      90deg,
+      rgba(255,255,255,0.88),
+      rgba(255,255,255,0.30)
+    );
+  }
+
+  .slide-overlay h1 {
+    font-size: 26px;
+  }
+
+  .slide-overlay p {
+    font-size: 11px;
+  }
+
+  .slide-arrow {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-slider {
+    height: 350px;
+  }
+
+  .hero-content {
+    max-width: 85%;
+  }
+
+  .range-title {
+    flex-wrap: wrap;
+  }
+}
+
+/* =================================
+   MOBILE FIRST RESPONSIVE DESIGN
+================================= */
+
+html {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Mobile header */
+.topbar {
+  width: 100%;
+  height: 52px;
+  padding: 0 12px;
+}
+
+/* Main content */
+main {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* Mobile slider */
+.hero-slider {
+  width: 100%;
+  height: clamp(300px, 100vw, 430px);
+  overflow: hidden;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.slide-overlay {
+  padding: 22px 7%;
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.86),
+    rgba(255,255,255,0.25),
+    transparent
+  );
+}
+
+.slide-overlay h1 {
+  font-size: clamp(22px, 6vw, 30px);
+  line-height: 1.25;
+}
+
+.slide-overlay p {
+  font-size: 11px;
+  max-width: 230px;
+}
+
+/* Mobile features */
+.features {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px;
+}
+
+.feature {
+  min-width: 0;
+  padding: 11px 8px;
+}
+
+/* Mobile calculator */
+.card {
+  width: calc(100% - 20px);
+  max-width: 100%;
+  margin: 10px;
+  padding: 14px;
+}
+
+.range-title {
+  flex-wrap: wrap;
+}
+
+.range-title strong {
+  font-size: 10px;
+}
+
+.result-details p {
+  font-size: 9px;
+  flex-wrap: wrap;
+}
+
+/* Registration */
+.register-card input:not([type="checkbox"]) {
+  width: 100%;
+  min-width: 0;
+  font-size: 14px;
+}
+
+/* Bottom fixed button */
+.bottom-bar {
+  width: 100%;
+  padding: 9px 12px;
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+
+  .brand {
+    font-size: 14px;
+  }
+
+  .header-actions {
+    gap: 8px;
+    font-size: 10px;
+  }
+
+  .register-btn {
+    padding: 9px 12px;
+  }
+
+  .hero-slider {
+    height: 340px;
+  }
+
+  .slide-overlay {
+    padding: 18px 6%;
+  }
+
+  .slide-overlay h1 {
+    font-size: 22px;
+  }
+
+  .slide-overlay p {
+    max-width: 190px;
+  }
+
+  .section-heading h2 {
+    font-size: 10px;
+  }
+}
+
+/* Tablet and desktop */
+@media (min-width: 768px) {
+
+  main {
+    max-width: 1200px;
+  }
+
+  .hero-slider {
+    height: 480px;
+  }
+
+  .features {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .card {
+    margin: 14px auto;
+  }
+
+  .bottom-bar {
+    display: none;
+  }
+
+  body {
+    padding-bottom: 0;
+  }
+}
+
+/* Remove text overlay from all slides */
+
+.slide-overlay {
+  display: none !important;
+}
+
+/* PROFESSIONAL FINANCE ICONS */
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff0e5;
+  color: #f46b1b;
+  border-radius: 13px;
+  border: 1px solid #ffe0c8;
+}
+
+.feature-icon svg {
+  width: 25px;
+  height: 25px;
+  display: block;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.feature:hover .feature-icon {
+  background: #f46b1b;
+  color: #ffffff;
+  transition: 0.25s ease;
+}
+
+@media (max-width: 480px) {
+  .feature-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 11px;
+  }
+
+  .feature-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* SECURITY INFORMATION DESIGN */
+
+.security {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px;
+  margin: 15px 10px;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #eeeeee;
+}
+
+.security-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.security-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff0e5;
+  color: #f46b1b;
+  border: 1px solid #ffe0c8;
+  border-radius: 12px;
+}
+
+.security-icon svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.security-item div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.security-item b {
+  font-size: 13px;
+  color: #24344d;
+}
+
+.security-item small {
+  font-size: 11px;
+  color: #888888;
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .security {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .security-item {
+    flex: 1;
+  }
+}
+/* SFINANCEVN BRAND LOGO */
+
+.topbar {
+  height: 60px;
+  background: #f46b1b;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  text-decoration: none;
+}
+
+.brand-logo {
+  display: block;
+  width: 180px;
+  height: 56px;
+  object-fit: contain;
+  object-position: left center;
+  border-radius: 4px;
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    height: 52px;
+  }
+
+  .brand-logo {
+    width: 145px;
+    height: 48px;
+  }
+}.brand-logo {
+  width: 180px;
+  height: 55px;
+  object-fit: contain;
+  display: block;
+}
+/* ==================================
+   SFINANCEVN CUSTOMER DASHBOARD
+================================== */
+
+.customer-dashboard {
+    display: block;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: #f5f6f8;
+  padding: 15px 14px 90px;
+  font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 50px;
+}
+
+.dashboard-logo {
+  width: 165px;
+  height: 45px;
+  object-fit: contain;
+}
+
+.notification-btn {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 50%;
+  color: #f46b1b;
+  font-size: 23px;
+}
+
+.notification-btn i {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #ef4444;
+  border-radius: 50%;
+  top: 8px;
+  right: 9px;
+}
+
+.customer-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 22px 0;
+}
+
+.customer-welcome small {
+  color: #888;
+  font-size: 11px;
+}
+
+.customer-welcome h2 {
+  font-size: 19px;
+  margin: 5px 0;
+  color: #27313d;
+}
+
+.customer-welcome p {
+  font-size: 10px;
+  color: #999;
+  margin: 0;
+}
+
+.customer-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fff0e5;
+  color: #f46b1b;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.wallet-card {
+  background: linear-gradient(120deg, #f46b1b, #ff963f);
+  padding: 20px;
+  border-radius: 18px;
+  color: white;
+  box-shadow: 0 7px 20px #f46b1b30;
+}
+
+.wallet-heading,
+.wallet-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wallet-heading {
+  font-size: 9px;
+  opacity: .9;
+}
+
+.wallet-card h1 {
+  font-size: 30px;
+  margin: 22px 0;
+}
+
+.wallet-card h1 small {
+  font-size: 14px;
+}
+
+.wallet-divider {
+  height: 1px;
+  background: #ffffff55;
+}
+
+.wallet-bottom {
+  margin-top: 14px;
+}
+
+.wallet-bottom small,
+.wallet-bottom strong {
+  display: block;
+}
+
+.wallet-bottom small {
+  font-size: 10px;
+}
+
+.wallet-bottom strong {
+  margin-top: 5px;
+  font-size: 13px;
+}
+
+.wallet-symbol {
+  font-size: 30px;
+  font-weight: 800;
+  opacity: .5;
+}
+
+.dashboard-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  overflow: hidden;
+  background: linear-gradient(120deg, #fff1e5, #ffe0c6);
+  border-radius: 15px;
+  padding: 18px;
+  margin: 17px 0;
+}
+
+.dashboard-banner small {
+  font-size: 9px;
+  color: #d96619;
+  font-weight: 700;
+}
+
+.dashboard-banner h2 {
+  font-size: 17px;
+  color: #303a48;
+  margin: 7px 0;
+}
+
+.dashboard-banner p {
+  font-size: 10px;
+  color: #777;
+}
+
+.banner-symbol {
+  font-size: 65px;
+  font-weight: 800;
+  color: #f46b1b;
+  opacity: .3;
+}
+
+.dashboard-section {
+  background: white;
+  border-radius: 15px;
+  padding: 16px;
+  margin-top: 14px;
+}
+
+.dashboard-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.dashboard-section-title h3 {
+  font-size: 13px;
+  margin: 0;
+}
+
+.dashboard-section-title span {
+  font-size: 10px;
+  color: #f46b1b;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.dashboard-menu {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.menu-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #fff1e5;
+  color: #f46b1b;
+  font-size: 23px;
+}
+
+.dashboard-menu span {
+  font-size: 10px;
+  color: #555;
+}
+
+.activity-card {
+  margin-bottom: 20px;
+}
+
+.empty-activity {
+  text-align: center;
+  padding: 22px 5px;
+}
+
+.empty-activity div {
+  font-size: 35px;
+  color: #f46b1b;
+}
+
+.empty-activity b {
+  font-size: 12px;
+}
+
+.empty-activity p {
+  font-size: 10px;
+  color: #999;
+}
+
+.dashboard-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  height: 68px;
+  background: white;
+  border-top: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  z-index: 100;
+}
+
+.dashboard-bottom-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #999;
+  text-decoration: none;
+}
+
+.dashboard-bottom-nav a span {
+  font-size: 22px;
+}
+
+.dashboard-bottom-nav a small {
+  font-size: 9px;
+}
+
+.dashboard-bottom-nav .nav-active {
+  color: #f46b1b;
+}
+
+.dashboard-disclaimer {
+  font-size: 9px;
+  color: #999;
+  text-align: center;
+  line-height: 1.6;
+}
+
+@media (min-width: 768px) {
+  .customer-dashboard {
+    border-radius: 18px;
+    margin: 20px auto;
+    box-shadow: 0 5px 30px #00000010;
+  }
+
+  .dashboard-bottom-nav {
+    position: sticky;
+    transform: none;
+    margin-left: -14px;
+    width: calc(100% + 28px);
+  }
+}
+
+/* =========================================
+   SFINANCEVN - PREMIUM BANKING DASHBOARD
+========================================= */
+
+:root {
+  --bank-navy: #142b45;
+  --bank-blue: #203f60;
+  --bank-orange: #f46b1b;
+  --bank-bg: #f3f6fa;
+  --bank-white: #ffffff;
+  --bank-text: #26384b;
+  --bank-muted: #8491a0;
+  --bank-border: #e8edf3;
+}
+
+body:has(.customer-dashboard) {
+  background: var(--bank-bg);
+  padding-bottom: 90px;
+  color: var(--bank-text);
+}
+
+.customer-dashboard {
+  display: block;
+  width: 100%;
+  max-width: 1180px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 28px 32px 110px;
+  background: var(--bank-bg);
+  font-family: 'Be Vietnam Pro', sans-serif;
+  box-sizing: border-box;
+}
+
+/* HEADER */
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 65px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--bank-border);
+}
+
+.dashboard-logo {
+  width: 190px;
+  height: 58px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.notification-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  border: 1px solid var(--bank-border);
+  background: white;
+  color: var(--bank-orange);
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 3px 12px #142b4508;
+}
+
+/* WELCOME */
+
+.customer-welcome {
+  margin: 28px 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.customer-welcome small {
+  font-size: 12px;
+  color: var(--bank-muted);
+}
+
+.customer-welcome h2 {
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--bank-navy);
+  margin: 8px 0;
+}
+
+.customer-welcome p {
+  font-size: 12px;
+  color: var(--bank-muted);
+}
+
+.customer-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: #fff0e5;
+  color: var(--bank-orange);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* BANKING CARDS */
+
+.wallet-card {
+  background: linear-gradient(
+    125deg,
+    #142b45 0%,
+    #203f60 70%,
+    #31577a 100%
+  );
+  border-radius: 22px;
+  padding: 28px;
+  color: white;
+  min-height: 225px;
+  box-shadow: 0 12px 30px #142b4525;
+  position: relative;
+  overflow: hidden;
+}
+
+.wallet-card::after {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border: 1px solid #ffffff18;
+  border-radius: 50%;
+  right: -75px;
+  top: -105px;
+  pointer-events: none;
+}
+
+.wallet-heading {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #d8e4ef;
+}
+
+.wallet-card h1 {
+  font-size: 38px;
+  font-weight: 700;
+  margin: 25px 0;
+  color: white;
+}
+
+.wallet-card h1 small {
+  font-size: 15px;
+  color: #e1eaf2;
+}
+
+.wallet-divider {
+  height: 1px;
+  background: #ffffff35;
+}
+
+.wallet-bottom {
+  margin-top: 17px;
+}
+
+.wallet-bottom small {
+  font-size: 11px;
+  color: #d1deeb;
+}
+
+.wallet-bottom strong {
+  font-size: 15px;
+  color: white;
+}
+
+.wallet-symbol {
+  color: #ff9a55;
+  font-size: 32px;
+}
+
+/* PROMOTION BANNER */
+
+.dashboard-banner {
+  background: linear-gradient(
+    120deg,
+    #fff4eb,
+    #ffe4d0
+  );
+  border: 1px solid #f8dfcd;
+  border-radius: 22px;
+  padding: 28px;
+  min-height: 225px;
+  margin: 20px 0;
+}
+
+.dashboard-banner small {
+  color: #d85e16;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.dashboard-banner h2 {
+  color: var(--bank-navy);
+  font-size: 22px;
+  margin: 13px 0 8px;
+}
+
+.dashboard-banner p {
+  color: #718091;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.banner-symbol {
+  font-size: 75px;
+  color: var(--bank-orange);
+  opacity: .25;
+}
+
+/* DASHBOARD SECTIONS */
+
+.dashboard-section {
+  background: white;
+  border: 1px solid var(--bank-border);
+  border-radius: 20px;
+  padding: 24px;
+  margin-top: 20px;
+  box-shadow: 0 5px 20px #142b4507;
+}
+
+.dashboard-section-title {
+  margin-bottom: 25px;
+}
+
+.dashboard-section-title h3 {
+  font-size: 16px;
+  color: var(--bank-navy);
+  font-weight: 700;
+}
+
+.dashboard-section-title span {
+  color: var(--bank-orange);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* SERVICES */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.dashboard-menu {
+  min-height: 100px;
+  justify-content: center;
+  padding: 12px 5px;
+  border-radius: 15px;
+  transition: .2s ease;
+}
+
+.dashboard-menu:hover {
+  background: #f7f9fc;
+  transform: translateY(-3px);
+}
+
+.menu-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 17px;
+  background: #fff2e8;
+  border: 1px solid #ffe3d0;
+  color: var(--bank-orange);
+  font-size: 25px;
+}
+
+.dashboard-menu span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bank-text);
+}
+
+/* RECENT ACTIVITY */
+
+.activity-card {
+  margin-bottom: 25px;
+}
+
+.empty-activity {
+  padding: 35px 10px;
+}
+
+.empty-activity div {
+  font-size: 38px;
+  color: #c4cfdb;
+  margin-bottom: 12px;
+}
+
+.empty-activity b {
+  color: var(--bank-navy);
+  font-size: 13px;
+}
+
+.empty-activity p {
+  color: var(--bank-muted);
+  font-size: 11px;
+}
+
+/* BOTTOM NAVIGATION */
+
+.dashboard-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1180px;
+  height: 76px;
+  padding: 0 20px;
+  background: #ffffff;
+  border: 1px solid var(--bank-border);
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -5px 25px #142b4510;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  z-index: 100;
+}
+
+.dashboard-bottom-nav a {
+  min-width: 65px;
+  min-height: 55px;
+  justify-content: center;
+  color: #8793a2;
+  font-weight: 600;
+}
+
+.dashboard-bottom-nav a span {
+  font-size: 22px;
+}
+
+.dashboard-bottom-nav a small {
+  font-size: 10px;
+}
+
+.dashboard-bottom-nav .nav-active {
+  color: var(--bank-orange);
+}
+
+.dashboard-disclaimer {
+  margin-top: 25px;
+  color: var(--bank-muted);
+  font-size: 10px;
+  text-align: center;
+  line-height: 1.7;
+}
+
+/* DESKTOP LAYOUT */
+
+@media (min-width: 900px) {
+  .customer-dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
+  }
+
+  .dashboard-header,
+  .customer-welcome,
+  .dashboard-section,
+  .dashboard-disclaimer,
+  .dashboard-bottom-nav {
+    grid-column: 1 / -1;
+  }
+
+  .wallet-card,
+  .dashboard-banner {
+    margin: 0;
+    min-height: 225px;
+  }
+
+  .dashboard-section {
+    margin-top: 24px;
+  }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+  .customer-dashboard {
+    padding: 14px 14px 105px;
+  }
+
+  .dashboard-header {
+    min-height: 55px;
+  }
+
+  .dashboard-logo {
+    width: 155px;
+    height: 48px;
+  }
+
+  .customer-welcome {
+    margin: 22px 0;
+  }
+
+  .customer-welcome h2 {
+    font-size: 19px;
+  }
+
+  .wallet-card {
+    min-height: 205px;
+    padding: 22px;
+    border-radius: 19px;
+  }
+
+  .wallet-card h1 {
+    font-size: 32px;
+    margin: 22px 0;
+  }
+
+  .dashboard-banner {
+    min-height: 165px;
+    padding: 20px;
+    margin: 15px 0;
+  }
+
+  .dashboard-banner h2 {
+    font-size: 18px;
+  }
+
+  .banner-symbol {
+    font-size: 55px;
+  }
+
+  .dashboard-section {
+    padding: 19px 14px;
+    margin-top: 15px;
+    border-radius: 17px;
+  }
+
+  .dashboard-section-title {
+    margin-bottom: 18px;
+  }
+
+  .dashboard-grid {
+    gap: 7px;
+  }
+
+  .dashboard-menu {
+    min-height: 85px;
+    gap: 7px;
+  }
+
+  .menu-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    font-size: 21px;
+  }
+
+  .dashboard-menu span {
+    font-size: 10px;
+  }
+
+  .dashboard-bottom-nav {
+    height: 68px;
+    border-radius: 16px 16px 0 0;
+    padding: 0 5px;
+  }
+
+  .dashboard-bottom-nav a {
+    min-width: 55px;
+  }
+
+  .dashboard-bottom-nav a span {
+    font-size: 20px;
+  }
+
+  .dashboard-bottom-nav a small {
+    font-size: 9px;
+  }
+}
+
+/* SFINANCEVN ORANGE & WHITE BANKING THEME */
+
+:root {
+  --bank-navy: #f46b1b;
+  --bank-blue: #e85c10;
+  --bank-orange: #f46b1b;
+  --bank-bg: #f7f8fa;
+  --bank-white: #ffffff;
+  --bank-text: #303846;
+  --bank-muted: #858d98;
+}
+
+.customer-dashboard {
+  background: #f7f8fa;
+}
+
+.dashboard-header {
+  border-bottom: 1px solid #eeeeee;
+}
+
+.notification-btn {
+  color: #f46b1b;
+  background: white;
+  border: 1px solid #ffe0cc;
+  box-shadow: 0 3px 12px #f46b1b12;
+}
+
+.customer-welcome h2 {
+  color: #303846;
+}
+
+.customer-avatar {
+  background: #fff0e5;
+  color: #f46b1b;
+}
+
+.wallet-card {
+  background: linear-gradient(125deg, #f46b1b, #ff9148);
+  color: white;
+  box-shadow: 0 10px 25px #f46b1b35;
+}
+
+.wallet-card h1,
+.wallet-card h1 small,
+.wallet-heading,
+.wallet-bottom small,
+.wallet-bottom strong {
+  color: white;
+}
+
+.wallet-divider {
+  background: #ffffff55;
+}
+
+.wallet-symbol {
+  color: white;
+}
+
+.dashboard-banner {
+  background: linear-gradient(120deg, #fff4eb, #ffe2cf);
+  border: 1px solid #ffe0cc;
+}
+
+.dashboard-banner h2 {
+  color: #303846;
+}
+
+.dashboard-banner small,
+.banner-symbol {
+  color: #f46b1b;
+}
+
+.dashboard-section {
+  background: white;
+  border: 1px solid #eeeeee;
+  box-shadow: 0 5px 20px #00000006;
+}
+
+.dashboard-section-title h3 {
+  color: #303846;
+}
+
+.dashboard-section-title span {
+  color: #f46b1b;
+}
+
+.menu-icon {
+  background: #fff1e6;
+  border: 1px solid #ffe0cc;
+  color: #f46b1b;
+}
+
+.dashboard-menu:hover {
+  background: #fff8f3;
+}
+
+.dashboard-menu span {
+  color: #3c4653;
+}
+
+.dashboard-bottom-nav {
+  background: white;
+  border-top: 1px solid #eeeeee;
+  box-shadow: 0 -5px 20px #00000008;
+}
+
+.dashboard-bottom-nav .nav-active {
+  color: #f46b1b;
+}
+
+.dashboard-disclaimer {
+  color: #858d98;
+}
+
+/* Icon Improvements */
+
+.menu-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  font-size: 24px;
+  transition: .2s ease;
+}
+
+.dashboard-menu:hover .menu-icon {
+  background: #f46b1b;
+  color: white;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .menu-icon {
+    width: 46px;
+    height: 46px;
+    font-size: 21px;
+  }
+}
+
+/* PROFESSIONAL ORANGE BANKING ICONS */
+
+.menu-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFF3EA;
+  color: #F46B1B;
+  border: 1px solid #FFE1CE;
+  border-radius: 16px;
+  transition: all .25s ease;
+}
+
+.menu-icon svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dashboard-menu:hover .menu-icon {
+  background: #F46B1B;
+  color: #FFFFFF;
+  border-color: #F46B1B;
+  transform: translateY(-3px);
+}
+
+@media (max-width: 600px) {
+  .menu-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .menu-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* =================================
+   PREMIUM HEADER & BOTTOM NAV
+================================= */
+
+.dashboard-header {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0 18px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.dashboard-logo {
+  width: 175px;
+  height: 55px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-status {
+  font-size: 11px;
+  color: #858d98;
+  font-weight: 600;
+}
+
+.notification-btn {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffe0cc;
+  background: #fff8f3;
+  color: #f46b1b;
+  border-radius: 15px;
+  cursor: pointer;
+}
+
+.notification-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.notification-btn i {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef4444;
+  border: 1px solid white;
+}
+
+/* BOTTOM NAVIGATION */
+
+.dashboard-bottom-nav {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1180px;
+  min-height: 76px;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: #ffffff;
+  border-top: 1px solid #eeeeee;
+  box-shadow: 0 -5px 25px #0000000a;
+  z-index: 100;
+}
+
+.dashboard-bottom-nav a {
+  flex: 1;
+  min-height: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: #9299a3;
+  text-decoration: none;
+  transition: .2s ease;
+}
+
+.dashboard-bottom-nav a svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dashboard-bottom-nav a small {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.dashboard-bottom-nav a.nav-active {
+  color: #f46b1b;
+}
+
+.dashboard-bottom-nav a.nav-active svg {
+  stroke-width: 2.3;
+}
+
+.dashboard-bottom-nav a:hover {
+  color: #f46b1b;
+}
+
+@media (max-width: 600px) {
+  .dashboard-header {
+    min-height: 60px;
+    padding-bottom: 12px;
+  }
+
+  .dashboard-logo {
+    width: 145px;
+    height: 48px;
+  }
+
+  .header-status {
+    display: none;
+  }
+
+  .notification-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .dashboard-bottom-nav {
+    min-height: 68px;
+    padding: 5px 4px;
+  }
+
+  .dashboard-bottom-nav a small {
+    font-size: 9px;
+  }
+
+  .dashboard-bottom-nav a svg {
+    width: 21px;
+    height: 21px;
+  }
+}
+
+/* PREMIUM ORANGE GRADIENT BACKGROUND */
+
+.customer-dashboard {
+  background:
+    linear-gradient(
+      135deg,
+      #FF6A00 0%,
+      #FF8500 45%,
+      #FFB15C 100%
+    );
+
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* WHITE SERVICE CARDS */
+
+.dashboard-section {
+  background: #FFFFFF;
+  border: 1px solid #FFE2CC;
+  box-shadow: 0 8px 25px rgba(180, 75, 0, 0.12);
+}
+
+/* WHITE WELCOME TEXT */
+
+.customer-welcome h2,
+.customer-welcome small,
+.customer-welcome p {
+  color: #FFFFFF;
+}
+
+/* ORANGE WALLET CARD */
+
+.wallet-card {
+  background: linear-gradient(
+    120deg,
+    #E85C00,
+    #FF9A32
+  );
+  color: #FFFFFF;
+}
+
+/* LIGHT ORANGE BANNER */
+
+.dashboard-banner {
+  background: linear-gradient(
+    120deg,
+    #FFFFFF,
+    #FFF0E3
+  );
+  border: none;
+}
+
+@media (max-width: 600px) {
+  .customer-dashboard {
+    background-attachment: scroll;
+  }
+}
+/* iPhone Responsive Dashboard */
+.customer-dashboard {
+    width: 100%;
+    max-width: 480px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding-bottom: 110px;
+}
+
+/* Bottom Navigation Fix */
+.dashboard-bottom-nav {
+    position: fixed;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+
+    width: 100vw;
+    max-width: 480px;
+    box-sizing: border-box;
+
+    min-height: 72px;
+    padding: 8px 10px;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));
+
+    z-index: 9999;
+    background: #ffffff;
+}
+
+/* iPhone Screen */
+@media (max-width: 600px) {
+    .customer-dashboard {
+        width: 100%;
+        padding-bottom: 120px;
+    }
+
+    .dashboard-bottom-nav {
+        width: 100vw;
+        max-width: 100%;
+    }
+}/* Dashboard Image Slider */
+.dashboard-slider {
+    width: 100%;
+    margin: 20px 0;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.slider-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.slider-container .slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.slider-container .slide.active {
+    opacity: 1;
+}
+
+.slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 0;
+}
+
+.slider-dots .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ffd4b8;
+    cursor: pointer;
+}
+
+.slider-dots .dot.active {
+    width: 22px;
+    border-radius: 10px;
+    background: #f46b1b;
+}
+
+@media (max-width: 600px) {
+    .dashboard-slider {
+        margin: 15px 0;
+    }
+
+    .slider-container {
+        aspect-ratio: 16 / 7;
+    }
+}
+/* Reduce Empty Space on Dashboard */
+.customer-dashboard {
+    padding-bottom: 80px !important;
+    min-height: auto;
+}
+
+/* Reduce Slider Spacing */
+.dashboard-slider {
+    margin-top: 12px !important;
+    margin-bottom: 0 !important;
+}
+
+.slider-dots {
+    padding-top: 6px !important;
+    padding-bottom: 2px !important;
+}
+
+/* Mobile Bottom Navigation */
+@media (max-width: 600px) {
+    .customer-dashboard {
+        padding-bottom: 75px !important;
+    }
+
+    .dashboard-bottom-nav {
+        min-height: 68px;
+    }
+}
+
+/* =========================================
+   SFINANCEVN - REAL BUILDING BACKGROUND
+   Keep the building image subtle behind UI
+========================================= */
+
+.customer-dashboard {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient(145deg, #FF7900 0%, #FF8A19 48%, #FFB15C 100%);
+}
+
+.customer-dashboard::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url("assets/images/building-bg.webp");
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: cover;
+    opacity: 0.13;
+}
+
+.customer-dashboard > * {
+    position: relative;
+    z-index: 1;
+}
+
+.dashboard-section,
+.wallet-card,
+.dashboard-slider {
+    box-shadow: 0 10px 28px rgba(120, 55, 10, 0.13),
+                0 3px 8px rgba(120, 55, 10, 0.06);
+}
+
+.dashboard-section {
+    background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 20px;
+}
+
+@media (max-width: 600px) {
+    .customer-dashboard::before {
+        background-position: center bottom;
+        background-size: auto 100%;
+        opacity: 0.11;
+    }
+}
+
+/* FIX BOTTOM NAVIGATION ALIGNMENT */
+
+.customer-dashboard {
+    position: relative;
+    padding-bottom: 85px !important;
+}
+
+.dashboard-bottom-nav {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+
+    transform: none !important;
+    width: 100% !important;
+    max-width: none !important;
+
+    height: 68px;
+    min-height: 68px;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    padding: 5px 8px;
+    margin: 0;
+
+    background: #ffffff;
+    border-radius: 16px 16px 0 0;
+    border: 1px solid #eeeeee;
+
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.08);
+    z-index: 100;
+}
+
+.dashboard-bottom-nav a {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.dashboard-bottom-nav a svg {
+    width: 22px;
+    height: 22px;
+}
+
+.dashboard-bottom-nav a small {
+    font-size: 9px;
+}
+
+@media (max-width: 600px) {
+    .customer-dashboard {
+        padding-bottom: 85px !important;
+    }
+
+    .dashboard-bottom-nav {
+        height: 68px;
+        min-height: 68px;
+    }
+}
+
+/* FIXED BOTTOM NAVIGATION */
+.dashboard-bottom-nav {
+    position: fixed !important;
+
+    left: 50% !important;
+    bottom: 0 !important;
+    transform: translateX(-50%) !important;
+
+    width: min(100%, 480px) !important;
+    max-width: 480px !important;
+
+    height: 68px !important;
+    min-height: 68px !important;
+
+    display: flex !important;
+    align-items: center;
+    justify-content: space-around;
+
+    padding: 5px 8px;
+    margin: 0 !important;
+
+    background: #ffffff;
+    border-radius: 16px 16px 0 0;
+    border: 1px solid #eeeeee;
+
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.08);
+    z-index: 9999;
+}
+
+/* Keep space for fixed navigation */
+.customer-dashboard {
+    padding-bottom: 85px !important;
+}
+
+.dashboard-bottom-nav a {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+/* LOGIN PAGE */
+.login-page {
+  min-height: 100vh;
+  margin: 0;
+  font-family: "Be Vietnam Pro", sans-serif;
+  background: linear-gradient(135deg, #fff7f0, #ffe1ce);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 430px;
+}
+
+.login-card {
+  background: #fff;
+  padding: 35px 28px;
+  border-radius: 22px;
+  box-shadow: 0 12px 40px rgba(80, 40, 15, 0.12);
+}
+
+.login-logo {
+  display: block;
+  width: 150px;
+  max-height: 75px;
+  object-fit: contain;
+  margin: 0 auto 25px;
+}
+
+.login-card h1 {
+  text-align: center;
+  color: #26364a;
+  margin-bottom: 8px;
+}
+
+.login-card > p {
+  text-align: center;
+  color: #777;
+  font-size: 14px;
+}
+
+#loginForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+#loginForm label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+}
+
+#loginForm input {
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 14px;
+  outline-color: #f46b1b;
+}
+
+.login-btn {
+  padding: 15px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #f46b1b, #ff914d);
+  cursor: pointer;
+}
+
+.login-footer {
+  margin-top: 25px;
+}
+
+/* LOGIN RESPONSIVE - ALL SCREEN SIZES */
+
+.login-page,
+.login-page * {
+    box-sizing: border-box;
+}
+
+.login-page {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 20px 16px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 430px;
+    margin: auto;
+}
+
+.login-card {
+    width: 100%;
+    padding: 35px 28px;
+}
+
+.login-card h1 {
+    font-size: clamp(25px, 6vw, 38px);
+}
+
+#loginForm input,
+.login-btn {
+    width: 100%;
+    min-height: 52px;
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+    .login-page {
+        padding: 14px 12px;
+    }
+
+    .login-card {
+        padding: 26px 18px;
+        border-radius: 18px;
+    }
+
+    .login-logo {
+        width: 130px;
+    }
+
+    .login-card h1 {
+        font-size: 27px;
+    }
+
+    #loginForm input {
+        padding: 12px;
+        font-size: 14px;
+    }
+}
+
+/* Tablets and desktop */
+@media (min-width: 600px) {
+    .login-container {
+        max-width: 460px;
+    }
+
+    .login-card {
+        padding: 40px 35px;
+    }
+}
+
+/* SFINANCEVN LOGOUT BUTTON */
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logout-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #f46b1b;
+    border: 1px solid #f46b1b;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.logout-btn svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.logout-btn:hover {
+    background: #fff1e8;
+}
+
+@media (max-width: 480px) {
+    .header-right {
+        gap: 7px;
+    }
+
+    .header-status {
+        display: none;
+    }
+
+    .logout-btn {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+}
+
+/* ACCOUNT LOGOUT BUTTON */
+
+.account-logout {
+    margin-top: 16px;
+    padding: 0 15px 15px;
+}
+
+.account-logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid #ffe0d0;
+    border-radius: 12px;
+    background: #fff5ef;
+    color: #e85d18;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+/* ACCOUNT MENU PAGE */
+
+.account-menu-page {
+    display: none;
+    padding: 24px 16px 100px;
+    min-height: 65vh;
+    background: #fff7f1;
+}
+
+.customer-dashboard.account-view > :not(.dashboard-header):not(.dashboard-bottom-nav):not(.account-menu-page) {
+    display: none !important;
+}
+
+.customer-dashboard.account-view .account-menu-page {
+    display: block;
+}
+
+.account-menu-heading {
+    margin-bottom: 24px;
+}
+
+.account-menu-heading h2 {
+    margin: 0 0 8px;
+    color: #26364a;
+}
+
+.account-menu-heading p {
+    color: #888;
+    font-size: 14px;
+}
+
+.account-menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.account-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 17px;
+    background: #fff;
+    border: 1px solid #f2e9e2;
+    border-radius: 14px;
+    text-decoration: none;
+    color: #26364a;
+}
+
+.account-menu-icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #fff0e5;
+    color: #f46b1b;
+    font-size: 24px;
+}
+
+.account-menu-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.account-menu-text strong {
+    font-size: 14px;
+}
+
+.account-menu-text small {
+    color: #999;
+    font-size: 12px;
+}
+
+.account-menu-item > span {
+    color: #999;
+    font-size: 24px;
+}
+
+.logout-item {
+    color: #e85d18;
+}
+
+.customer-dashboard.loan-view >
+:not(.dashboard-header):not(.dashboard-bottom-nav):not(.loan-calculator-page) {
+  display: none !important;
+}
+
+.customer-dashboard.loan-view .loan-calculator-page {
+  display: block;
+}
+
+/* =================================
+   SFINANCEVN LOAN CALCULATOR
+================================= */
+
+.loan-calculator-page {
+  padding: 18px 14px 100px;
+  background: #f8f8f8;
+  min-height: 80vh;
+}
+
+.loan-calculator-page[hidden] {
+  display: none !important;
+}
+
+.loan-calculator-header {
+  margin-bottom: 18px;
+}
+
+.loan-back-btn {
+  border: none;
+  background: #fff0e5;
+  color: #f46b1b;
+  padding: 9px 15px;
+  border-radius: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.loan-calculator-header h2 {
+  margin: 16px 0 5px;
+  font-size: 21px;
+  color: #26364a;
+}
+
+.loan-calculator-header p {
+  margin: 0;
+  font-size: 13px;
+  color: #888;
+}
+
+.loan-calculator-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 15px;
+  border-top: 3px solid #f46b1b;
+  box-shadow: 0 5px 20px rgba(0,0,0,.05);
+}
+
+.loan-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.loan-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: #f46b1b;
+  color: white;
+  border-radius: 10px;
+  font-size: 20px;
+}
+
+.loan-title strong {
+  display: block;
+  font-size: 11px;
+  color: #333;
+}
+
+.loan-title small {
+  display: block;
+  color: #f46b1b;
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+.loan-control-box {
+  margin-top: 15px;
+  padding: 13px;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  background: #fcfcfc;
+}
+
+.loan-control-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.loan-control-heading strong {
+  font-size: 10px;
+  color: #333;
+}
+
+.loan-control-heading span {
+  color: #f46b1b;
+  background: #fff;
+  border: 1px solid #f5d9c7;
+  border-radius: 20px;
+  padding: 6px 9px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.loan-control-box input[type="range"] {
+  width: 100%;
+  accent-color: #f46b1b;
+  cursor: pointer;
+}
+
+.loan-range-label {
+  display: flex;
+  justify-content: space-between;
+  color: #888;
+  font-size: 9px;
+  margin-top: 7px;
+}
+
+.loan-result-card {
+  margin-top: 15px;
+  padding: 17px 13px;
+  background: linear-gradient(135deg, #fff7ed, #ffead4);
+  border: 1px solid #f5dfc9;
+  border-radius: 13px;
+}
+
+.loan-result-title {
+  text-align: center;
+  color: #555;
+  font-size: 10px;
+}
+
+.loan-result-card h2 {
+  text-align: center;
+  color: #e96b1b;
+  font-size: 21px;
+  margin: 9px 0;
+}
+
+.loan-daily {
+  width: fit-content;
+  margin: auto;
+  background: #fff;
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-size: 10px;
+  color: #666;
+}
+
+.loan-result-divider {
+  border-top: 1px solid #efd7c0;
+  margin: 16px 0;
+}
+
+.loan-result-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 11px 0;
+  font-size: 10px;
+  color: #555;
+}
+
+.loan-result-row strong {
+  color: #333;
+  text-align: right;
+}
+
+.loan-continue-btn {
+  width: 100%;
+  margin-top: 15px;
+  padding: 14px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #f46b1b, #ff923d);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.loan-disclaimer {
+  text-align: center;
+  color: #999;
+  font-size: 10px;
+  margin-top: 12px;
+}
+
+@media (min-width: 700px) {
+  .loan-calculator-page {
+    max-width: 650px;
+    margin: auto;
+  }
+}

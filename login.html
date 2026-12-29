@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SFINANCEVN | Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+
+  <main class="login-container">
+    <div class="login-card">
+      <img
+        src="assets/images/sfinancevn-logo.png"
+        alt="SFINANCEVN Logo"
+        class="login-logo"
+      >
+
+      <h1>Welcome Back</h1>
+      <p>Sign in to your SFINANCEVN account</p>
+
+      <form id="loginForm">
+        <label for="loginEmail">Email or Phone Number</label>
+        <input
+          type="text"
+          id="loginEmail"
+          placeholder="Enter email or phone"
+          required
+        >
+
+        <label for="loginPassword">Password</label>
+        <input
+          type="password"
+          id="loginPassword"
+          placeholder="Enter password"
+          required
+        >
+
+        <button type="submit" class="login-btn">
+          Login
+        </button>
+      </form>
+
+      <p class="login-footer">
+        SFINANCEVN Customer Portal
+      </p>
+    </div>
+  </main>
+
+  <script>
+ document.getElementById("loginForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  if (!email || !password) {
+    alert("Please enter your email or phone number and password.");
+    return;
+  }
+
+  window.location.href = "dashboard.html";
+});
+  </script>
+
+</body>
+</html>
